@@ -50,3 +50,40 @@ body{background-image:radial-gradient(ellipse at 78% 12%,rgba(91,67,177,.09),tra
   .brand-mark span,.hero-copy,.hero-visual,.orbit-a,.orbit-b,.pulse-dot,.status-dot,.neural-ring,.neural-core,.art-node,.gradient-orb,.eye-shape div,.about-orb-core,.about-orb:before,.about-orb:after{animation:none!important}
   .reveal-ready .reveal-item{opacity:1;transform:none;transition:none}
 }
+
+
+/* Enhanced 3D depth for every visual artwork panel. */
+.feature-art,.wide-art,.insight-graphic,.about-orb{
+  transform-style:preserve-3d;
+  perspective:1000px;
+  will-change:transform;
+  transition:transform .22s cubic-bezier(.2,.7,.2,1),filter .3s ease;
+}
+.feature-art>* ,.wide-art>* ,.insight-graphic>* ,.about-orb>*{
+  transform:translateZ(24px);
+  transform-style:preserve-3d;
+}
+.feature-art:before,.insight-graphic:before{
+  content:"";
+  position:absolute;
+  inset:8%;
+  border-radius:inherit;
+  pointer-events:none;
+  background:radial-gradient(circle at var(--art-x,50%) var(--art-y,50%),rgba(174,151,255,.2),transparent 48%);
+  opacity:0;
+  transition:opacity .3s ease;
+}
+.feature-card:hover .feature-art:before,.insight-card:hover .insight-graphic:before{opacity:1}
+.feature-card:hover .feature-art,.insight-card:hover .insight-graphic,.about-orb:hover{
+  filter:drop-shadow(0 16px 28px rgba(113,83,218,.16));
+}
+.feature-art .neural-core,.feature-art .eye-shape,.feature-art .art-language span,
+.wide-art .gradient-orb,.insight-graphic>*{
+  backface-visibility:hidden;
+}
+@media(hover:none){
+  .feature-art,.wide-art,.insight-graphic,.about-orb{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .feature-art,.wide-art,.insight-graphic,.about-orb{transform:none!important;transition:none!important}
+}
