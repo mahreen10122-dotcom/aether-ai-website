@@ -217,3 +217,28 @@ if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").ma
     });
   });
 }
+
+
+// Direct 3D parallax for the artwork itself (not only its surrounding card).
+if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const depthTargets = document.querySelectorAll(
+    ".feature-art, .wide-art, .insight-graphic, .about-orb"
+  );
+  depthTargets.forEach(art => {
+    art.addEventListener("pointermove", event => {
+      const rect = art.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+      const rotateX = (0.5 - y) * 11;
+      const rotateY = (x - 0.5) * 13;
+      art.style.setProperty("--art-x", `${x * 100}%`);
+      art.style.setProperty("--art-y", `${y * 100}%`);
+      art.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px) scale(1.025)`;
+    });
+    art.addEventListener("pointerleave", () => {
+      art.style.transform = "";
+      art.style.setProperty("--art-x", "50%");
+      art.style.setProperty("--art-y", "50%");
+    });
+  });
+}
