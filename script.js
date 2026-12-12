@@ -173,3 +173,47 @@ if (container) {
     renderer.dispose();
   });
 }
+
+
+// Scroll reveals and subtle pointer-responsive depth for the visual cards.
+const revealTargets = document.querySelectorAll(
+  ".section-heading, .feature-card, .tech-copy, .tech-row, .insight-card, .about-orb, .about-copy, .final-cta > *"
+);
+if (!reducedMotion && "IntersectionObserver" in window) {
+  document.documentElement.classList.add("reveal-ready");
+  revealTargets.forEach((element, index) => {
+    element.classList.add("reveal-item");
+    element.style.transitionDelay = `${(index % 4) * 75}ms`;
+  });
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+  revealTargets.forEach(element => revealObserver.observe(element));
+} else {
+  revealTargets.forEach(element => element.classList.add("is-visible"));
+}
+
+if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.querySelectorAll(".feature-card, .insight-card").forEach(card => {
+    card.addEventListener("pointermove", event => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+      card.style.setProperty("--spot-x", `${x * 100}%`);
+      card.style.setProperty("--spot-y", `${y * 100}%`);
+      const tiltX = (0.5 - y) * 3.5;
+      const tiltY = (x - 0.5) * 4;
+      card.style.transform = `perspective(900px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-4px)`;
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.transform = "";
+      card.style.setProperty("--spot-x", "50%");
+      card.style.setProperty("--spot-y", "50%");
+    });
+  });
+}

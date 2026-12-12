@@ -5,3 +5,48 @@
 @media(max-width:700px){.section-wrap,.site-header{width:calc(100% - 40px)}.site-header{height:70px}.header-cta{display:none}.menu-toggle{display:flex;flex-direction:column;gap:6px;padding:10px;z-index:3}.menu-toggle i{width:22px;height:1px;background:#eee}.nav-links{display:none;position:absolute;top:69px;left:-20px;right:-20px;padding:24px 25px;background:#101222;border-bottom:1px solid var(--line);flex-direction:column;gap:22px}.nav-links.open{display:flex}.hero{grid-template-columns:1fr;padding-top:65px;padding-bottom:65px;min-height:unset}.hero h1{font-size:clamp(43px,12vw,62px)}.hero-visual{height:390px;grid-row:1;margin-bottom:10px}.hero-copy{grid-row:2}.hero-description{max-width:500px}.hero-proof{margin-top:32px}.hero-bottom-note{bottom:15px}.hero-index{bottom:13px}.visual-label{font-size:7px}.label-top{right:2%;top:13%}.label-bottom{bottom:13%}.visual-caption{bottom:5%;font-size:7px}.strip-inner{min-height:135px}.strip-kicker{max-width:80px;line-height:1.7}.strip-inner p{font-size:20px}.strip-symbol{font-size:26px}.section-space{padding-top:80px;padding-bottom:80px}.section-heading{display:block;margin-bottom:30px}.section-heading>p{margin-top:18px}.feature-grid{grid-template-columns:1fr 1fr;gap:10px}.feature-card{padding:15px;min-height:290px}.feature-large{grid-row:auto;grid-column:span 2;min-height:430px}.feature-wide{grid-column:span 2}.feature-card h3{font-size:16px}.feature-card p{font-size:9px}.feature-art{inset:55px 5px 85px}.neural-ring{width:180px;height:180px}.feature-large .feature-art{inset:55px 5px 95px}.tech-layout{grid-template-columns:1fr;gap:40px}.tech-copy h2,.about-copy h2,.section-heading h2{font-size:39px}.insight-grid{grid-template-columns:1fr;gap:12px}.insight-card{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-items:center}.insight-tag{grid-column:span 2}.insight-graphic{grid-row:span 3;height:115px;margin:12px 0}.insight-card h3{font-size:14px;align-self:end}.insight-card p{min-height:0;margin:5px 0}.read-link{margin:0 0 8px}.about-inner{grid-template-columns:1fr;gap:55px}.about-orb{width:245px;height:245px}.about-orb-core{width:95px;height:95px}.about-copy{text-align:center}.about-copy .eyebrow{justify-content:center}.about-copy p{margin-inline:auto}.final-cta{padding-top:90px;padding-bottom:100px}.footer-inner{grid-template-columns:1fr;gap:15px;padding-top:30px;padding-bottom:30px}.footer-links{justify-content:flex-start;flex-wrap:wrap}.footer-inner>p{margin:0}.desktop-break{display:none}}
 @media(max-width:390px){.hero-actions{gap:12px;flex-wrap:wrap}.button{padding:13px 14px}.feature-card{min-height:270px}.feature-large{min-height:390px}.strip-kicker{font-size:7px}.strip-inner p{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Motion layer: cinematic reveals, floating 3D artwork and tactile interactions. */
+html{scroll-behavior:smooth}
+body{background-image:radial-gradient(ellipse at 78% 12%,rgba(91,67,177,.09),transparent 34%),radial-gradient(ellipse at 12% 62%,rgba(30,129,153,.06),transparent 30%)}
+.site-header{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.brand-mark span{animation:brandWave 1.8s ease-in-out infinite alternate}
+.brand-mark span:nth-child(2){animation-delay:.25s}.brand-mark span:nth-child(3){animation-delay:.5s}
+@keyframes brandWave{to{transform:scaleY(.62);filter:brightness(1.5)}}
+.hero-copy{animation:heroEnter .9s cubic-bezier(.2,.75,.25,1) both}
+.hero-visual{animation:visualEnter 1.2s cubic-bezier(.2,.75,.25,1) both}
+@keyframes heroEnter{from{opacity:0;transform:translate3d(0,28px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes visualEnter{from{opacity:0;transform:translate3d(20px,0,0) scale(.94)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.orbit-a{animation:orbitFloat 14s ease-in-out infinite alternate}
+.orbit-b{animation:orbitFloat 18s ease-in-out infinite alternate-reverse}
+@keyframes orbitFloat{from{transform:rotate(-25deg) scale(.96)}to{transform:rotate(-12deg) scale(1.05)}}
+.pulse-dot,.status-dot{animation:signalPulse 1.8s ease-in-out infinite}
+@keyframes signalPulse{50%{box-shadow:0 0 4px #6de5d0,0 0 18px #6de5d0;opacity:.65}}
+.reveal-ready .reveal-item{opacity:0;transform:translate3d(0,30px,0);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.reveal-ready .reveal-item.is-visible{opacity:1;transform:translate3d(0,0,0)}
+.feature-card,.insight-card{transform-style:preserve-3d;will-change:transform}
+.feature-card:after,.insight-card:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--spot-x,50%) var(--spot-y,50%),rgba(160,135,255,.16),transparent 42%);transition:opacity .35s}
+.feature-card:hover:after,.insight-card:hover:after{opacity:1}
+.neural-ring{animation:ringDrift 16s linear infinite}
+.neural-core{animation:corePulse 4s ease-in-out infinite}
+.art-node{animation:nodeBlink 2.6s ease-in-out infinite alternate}
+.n2{animation-delay:.7s}.n3{animation-delay:1.3s}
+.gradient-orb{animation:orbHover 7s ease-in-out infinite}
+.eye-shape div{animation:eyeGlow 3s ease-in-out infinite}
+.about-orb-core{animation:corePulse 5s ease-in-out infinite}
+.about-orb:before{animation:ringDrift 24s linear infinite}
+.about-orb:after{animation:ringDrift 30s linear infinite reverse}
+@keyframes ringDrift{to{rotate:360deg}}
+@keyframes corePulse{50%{transform:scale(1.09);filter:brightness(1.2)}}
+@keyframes nodeBlink{to{opacity:.3;transform:scale(.65)}}
+@keyframes orbHover{50%{transform:translate3d(-12px,-13px,0) scale(1.06)}}
+@keyframes eyeGlow{50%{box-shadow:0 0 42px #51e5f477}}
+.tech-row{transition:padding .3s ease,background .3s ease}
+.tech-row:hover{padding-left:12px;background:linear-gradient(90deg,rgba(139,111,255,.08),transparent)}
+.button,.header-cta,.text-link,.read-link{transition:transform .28s ease,box-shadow .28s ease,color .28s ease,background .28s ease}
+@media(max-width:700px){.reveal-ready .reveal-item{transform:translate3d(0,18px,0)}}
+@media(prefers-reduced-motion:reduce){
+  .brand-mark span,.hero-copy,.hero-visual,.orbit-a,.orbit-b,.pulse-dot,.status-dot,.neural-ring,.neural-core,.art-node,.gradient-orb,.eye-shape div,.about-orb-core,.about-orb:before,.about-orb:after{animation:none!important}
+  .reveal-ready .reveal-item{opacity:1;transform:none;transition:none}
+}
