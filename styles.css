@@ -87,3 +87,36 @@ body{background-image:radial-gradient(ellipse at 78% 12%,rgba(91,67,177,.09),tra
 @media(prefers-reduced-motion:reduce){
   .feature-art,.wide-art,.insight-graphic,.about-orb{transform:none!important;transition:none!important}
 }
+
+
+/* Continuous visible 3D rotation for the artwork panels. */
+.feature-art,
+.wide-art,
+.insight-graphic {
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  animation: artworkTurn3D 16s ease-in-out infinite;
+}
+.feature-card:nth-child(even) .feature-art,
+.insight-card:nth-child(even) .insight-graphic {
+  animation-direction: reverse;
+  animation-duration: 19s;
+}
+.wide-art {
+  animation-duration: 22s;
+}
+@keyframes artworkTurn3D {
+  0%   { transform: perspective(1100px) rotateY(-14deg) rotateX(5deg); }
+  25%  { transform: perspective(1100px) rotateY(0deg) rotateX(-3deg); }
+  50%  { transform: perspective(1100px) rotateY(14deg) rotateX(5deg); }
+  75%  { transform: perspective(1100px) rotateY(0deg) rotateX(-3deg); }
+  100% { transform: perspective(1100px) rotateY(-14deg) rotateX(5deg); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .feature-art:hover,
+  .wide-art:hover,
+  .insight-graphic:hover { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature-art, .wide-art, .insight-graphic { animation: none !important; }
+}
