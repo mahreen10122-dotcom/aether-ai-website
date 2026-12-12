@@ -50,3 +50,29 @@ body{background-image:radial-gradient(ellipse at 78% 12%,rgba(91,67,177,.09),tra
   .brand-mark span,.hero-copy,.hero-visual,.orbit-a,.orbit-b,.pulse-dot,.status-dot,.neural-ring,.neural-core,.art-node,.gradient-orb,.eye-shape div,.about-orb-core,.about-orb:before,.about-orb:after{animation:none!important}
   .reveal-ready .reveal-item{opacity:1;transform:none;transition:none}
 }
+
+
+/* Extra depth for the artwork already present in the page */
+.feature-art,.insight-graphic,.about-orb,.wide-art{transform-style:preserve-3d;perspective:900px}
+.feature-art>* ,.insight-graphic>* ,.about-orb>* ,.wide-art>*{transform-style:preserve-3d}
+.art-neural .neural-ring{transform:translateZ(24px) rotateX(14deg)}
+.art-neural .neural-core{transform:translateZ(55px)}
+.art-neural .art-node{transform:translateZ(38px)}
+.art-vision .eye-shape{transform:translateZ(34px) rotate(45deg)}
+.art-vision .scan-line{transform:translateZ(48px)}
+.art-language span{transform:translateZ(35px)}
+.art-language span:nth-child(2){transform:translateZ(58px)}
+.art-language span:nth-child(3){transform:translateZ(28px)}
+.art-language i{transform:translateZ(8px) scaleX(1.5) rotate(35deg)}
+.wide-art .gradient-orb{transform:translateZ(65px)}
+.insight-graphic>*{transform:translateZ(30px)}
+.about-orb-core{transform:translateZ(55px)}
+.about-orb>span{transform:translateZ(75px)}
+.feature-art,.insight-graphic,.about-orb,.wide-art{transition:transform .25s ease-out}
+@keyframes artDrift{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.art-neural .neural-core,.art-vision .eye-shape,.art-language span,.insight-graphic,.about-orb-core{animation:artDrift 5.5s ease-in-out infinite}
+.art-vision .eye-shape{animation-delay:.6s}
+.art-language span:nth-child(2){animation-delay:.4s}
+.art-language span:nth-child(3){animation-delay:.8s}
+.graphic-one,.graphic-two,.graphic-three{transform-style:preserve-3d;animation:artDrift 6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.art-neural .neural-core,.art-vision .eye-shape,.art-language span,.insight-graphic,.about-orb-core,.graphic-one,.graphic-two,.graphic-three{animation:none!important}}
