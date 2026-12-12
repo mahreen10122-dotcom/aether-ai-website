@@ -217,3 +217,24 @@ if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").ma
     });
   });
 }
+
+
+// Pointer-driven 3D parallax for the existing illustrations and artwork.
+if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const artSurfaces = document.querySelectorAll(
+    ".feature-art, .insight-graphic, .about-orb, .wide-art"
+  );
+  artSurfaces.forEach(surface => {
+    surface.addEventListener("pointermove", event => {
+      const rect = surface.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      const rx = (y * -10).toFixed(2);
+      const ry = (x * 12).toFixed(2);
+      surface.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.025,1.025,1.025)`;
+    });
+    surface.addEventListener("pointerleave", () => {
+      surface.style.transform = "";
+    });
+  });
+}
